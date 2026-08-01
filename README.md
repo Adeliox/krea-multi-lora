@@ -2,6 +2,8 @@
 
 Regional multi-LoRA for **Forge Neo** with **Krea 2 / Klein** checkpoints: place two (or more) separately trained character LoRAs in the **same prompt** and generation, each LoRA locked to its own region of the image (left/right, top/bottom, or custom boxes).
 
+![UI](screenshot.png)
+
 Until now, this kind of regional LoRA fusion was only possible in ComfyUI via the `Krea2RegionalMultiLoRA` node. This is the same technique (masked activation-delta injection) ported to Forge as an extension: the raw LoRA A/B matrices are loaded and the LoRA deltas are injected at forward time, multiplied by a per-region token mask — a hard spatial guarantee, not an attention-bias nudge.
 
 ## Installation
